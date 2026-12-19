@@ -1,0 +1,15 @@
+{
+  "name": "webaudio-learn",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Train 128 neurons in a Web Audio graph and hear them learn a distorted echo.",
+  "scripts": {
+    "test": "node scripts/build-info.cjs --check && node check-reference.cjs && node check-stream-reference.cjs && node check-sonification.cjs && node check-inspection.cjs && node check-echo.cjs && node check-studio.cjs && node scripts/check-release.cjs",
+    "build:info": "node scripts/build-info.cjs",
+    "serve": "python3 serve.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

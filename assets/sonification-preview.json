@@ -1,0 +1,39 @@
+{
+  "description": "Three matched eight-note phrases at fixed recorded checkpoints, separated by silence.",
+  "file": "sonification-preview.wav",
+  "sampleRate": 44100,
+  "channels": 2,
+  "seconds": 15,
+  "sha256": "64d2d403c0cbab998f19ea0b5086aa7ede6b38461ab050087a554ad43ed0f33b",
+  "sonificationSourceSha256": "b678f1b5be1a2ca37406e79db7ba8b1dde322964e0397c6d928267244b13c8eb",
+  "recording": "../results/stream-chromium.json",
+  "recordingSha256": "3bd02e625f0b2c6121949ab6923f5e5de1aa9a60c936cb4dbbe938dbbfb0ad60",
+  "phraseSeconds": 4.24,
+  "notesPerPhrase": 8,
+  "beatSeconds": 0.42,
+  "phrases": [
+    {
+      "label": "Before",
+      "checkpointStep": 0,
+      "startSeconds": 0,
+      "firstNoteSeconds": 0.05,
+      "endSeconds": 4.24
+    },
+    {
+      "label": "Halfway",
+      "checkpointStep": 10000,
+      "startSeconds": 5,
+      "firstNoteSeconds": 5.05,
+      "endSeconds": 9.24
+    },
+    {
+      "label": "After",
+      "checkpointStep": 20000,
+      "startSeconds": 10,
+      "firstNoteSeconds": 10.05,
+      "endSeconds": 14.24
+    }
+  ],
+  "volume": 0.35,
+  "renderedBy": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+}

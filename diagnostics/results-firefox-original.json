@@ -1,0 +1,691 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "name": "one-update",
+      "initialWeights": [
+        0.6000000238418579,
+        -0.5,
+        0.10000000149011612,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      "finalWeights": [
+        0.6038251519203186,
+        -0.5035784244537354,
+        0.10040320456027985,
+        0.702946126461029,
+        0.10832500457763672
+      ],
+      "initialLoss": 0.23975646495819092,
+      "finalLoss": 0.2328164279460907,
+      "predictions": [
+        0.11541126668453217,
+        0.22258909046649933,
+        0.4569423794746399,
+        0.13662590086460114
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 1,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 2.447067792843427e-08,
+      "firstUpdateMaxError": 2.447067792843427e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 1,
+      "learningRate": 0.03,
+      "seed": 1,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "zero-rate",
+      "initialWeights": [
+        0.6000000238418579,
+        -0.5,
+        0.10000000149011612,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      "finalWeights": [
+        0.6000000238418579,
+        -0.5,
+        0.10000000149011612,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      "initialLoss": 0.23975646495819092,
+      "finalLoss": 0.23975646495819092,
+      "predictions": [
+        0.10700000077486038,
+        0.2120000123977661,
+        0.44300004839897156,
+        0.12800000607967377
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 1,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 0,
+      "firstUpdateMaxError": 0,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 32,
+      "learningRate": 0,
+      "seed": 1,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-known-seed",
+      "initialWeights": [
+        0.6000000238418579,
+        -0.5,
+        0.10000000149011612,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      "finalWeights": [
+        0.967900276184082,
+        -0.9748446941375732,
+        0.00347223412245512,
+        1.0598204135894775,
+        -1.087006603484042e-05
+      ],
+      "initialLoss": 0.23975646495819092,
+      "finalLoss": 3.638035185604682e-12,
+      "predictions": [
+        1.9075632735621184e-06,
+        0.9999980926513672,
+        0.9999980926513672,
+        1.9071931092184968e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 182,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 5.138157067818838e-06,
+      "firstUpdateMaxError": 2.447067792843427e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 1,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xnor-known-seed",
+      "initialWeights": [
+        0.6000000238418579,
+        -0.5,
+        0.10000000149011612,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      "finalWeights": [
+        0.9168269634246826,
+        0.9113585352897644,
+        -0.9140923619270325,
+        1.1967984437942505,
+        -6.288334589044098e-06
+      ],
+      "initialLoss": 0.4497565031051636,
+      "finalLoss": 7.531530087090399e-12,
+      "predictions": [
+        0.9999964237213135,
+        2.656307515280787e-06,
+        2.6613788577378727e-06,
+        0.9999982118606567
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 95,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 5.100772187516256e-06,
+      "firstUpdateMaxError": 1.6639313149546808e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 1,
+      "labels": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-0",
+      "initialWeights": [
+        -0.37371325492858887,
+        -0.7994723916053772,
+        -0.4427647590637207,
+        -0.5660765767097473,
+        -0.052275482565164566
+      ],
+      "finalWeights": [
+        -0.9458643794059753,
+        -0.9637598395347595,
+        0.954811692237854,
+        -1.096978783607483,
+        1.000081181526184
+      ],
+      "initialLoss": 2.030409812927246,
+      "finalLoss": 2.6081359294494177e-11,
+      "predictions": [
+        3.5762786865234375e-06,
+        0.9999933242797852,
+        0.9999933838844299,
+        1.7881393432617188e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 80,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 7.31449830593256e-06,
+      "firstUpdateMaxError": 2.5550745852420675e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 0,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-1",
+      "initialWeights": [
+        0.2033182978630066,
+        -0.7956228256225586,
+        0.043915264308452606,
+        0.7696815729141235,
+        0.7494046092033386
+      ],
+      "finalWeights": [
+        0.8776770234107971,
+        -1.0452539920806885,
+        0.08378853648900986,
+        1.0900386571884155,
+        -0.007650882005691528
+      ],
+      "initialLoss": 0.40033772587776184,
+      "finalLoss": 3.0187692623417917e-12,
+      "predictions": [
+        1.7546117305755615e-06,
+        0.9999982118606567,
+        0.9999983310699463,
+        1.735985279083252e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 82,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 4.774687576869496e-06,
+      "firstUpdateMaxError": 2.673323262758487e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 1,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-2",
+      "initialWeights": [
+        0.37480151653289795,
+        -0.28000250458717346,
+        -0.34352630376815796,
+        0.060728251934051514,
+        0.6004607081413269
+      ],
+      "finalWeights": [
+        1.1014167070388794,
+        -0.9560914039611816,
+        -0.07266276329755783,
+        0.949614405632019,
+        -0.005011968780308962
+      ],
+      "initialLoss": 0.25879913568496704,
+      "finalLoss": 3.449893365772838e-12,
+      "predictions": [
+        1.8784776329994202e-06,
+        0.9999982714653015,
+        0.9999980330467224,
+        1.8477439880371094e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 95,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 4.431408806127024e-06,
+      "firstUpdateMaxError": 2.2748261829796945e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 2,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-3",
+      "initialWeights": [
+        0.35236284136772156,
+        -0.7381405234336853,
+        -0.07009249180555344,
+        -0.6801151633262634,
+        0.4208086133003235
+      ],
+      "finalWeights": [
+        -0.9069476127624512,
+        -0.9335424304008484,
+        0.9202446341514587,
+        -1.1810812950134277,
+        1.0002024173736572
+      ],
+      "initialLoss": 0.4252610206604004,
+      "finalLoss": 2.440359025968064e-11,
+      "predictions": [
+        3.4570693969726562e-06,
+        0.9999935626983643,
+        0.9999935626983643,
+        1.6689300537109375e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 89,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 6.442488203806107e-06,
+      "firstUpdateMaxError": 2.7031780591713073e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 3,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-4",
+      "initialWeights": [
+        0.6778179407119751,
+        -0.26712659001350403,
+        -0.4453313648700714,
+        -0.669054388999939,
+        -0.4256044030189514
+      ],
+      "finalWeights": [
+        0.9535866379737854,
+        0.8969922661781311,
+        -0.9252890348434448,
+        -1.1690884828567505,
+        1.000929832458496
+      ],
+      "initialLoss": 1.4365638494491577,
+      "finalLoss": 2.2873258842537325e-11,
+      "predictions": [
+        3.2186508178710938e-06,
+        0.9999937415122986,
+        0.9999936819076538,
+        1.430511474609375e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 89,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 7.057536140386844e-06,
+      "firstUpdateMaxError": 1.6795724144813562e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 4,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-5",
+      "initialWeights": [
+        0.30363985896110535,
+        0.4363892376422882,
+        -0.44837918877601624,
+        0.19708611071109772,
+        -0.6637804508209229
+      ],
+      "finalWeights": [
+        0.9455956816673279,
+        0.9738225936889648,
+        -0.9597087502479553,
+        -1.0859519243240356,
+        1.0002096891403198
+      ],
+      "initialLoss": 1.5826791524887085,
+      "finalLoss": 2.588329550690105e-11,
+      "predictions": [
+        3.5762786865234375e-06,
+        0.9999933838844299,
+        0.9999933838844299,
+        1.7881393432617188e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 85,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 7.731822766254837e-06,
+      "firstUpdateMaxError": 2.063498971693889e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 5,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-6",
+      "initialWeights": [
+        0.041194576770067215,
+        -0.7962503433227539,
+        0.2610742747783661,
+        -0.476539671421051,
+        0.06739134341478348
+      ],
+      "finalWeights": [
+        -0.9036183953285217,
+        -0.9971261620521545,
+        0.9503718614578247,
+        -1.1098417043685913,
+        1.0024197101593018
+      ],
+      "initialLoss": 0.5248603224754333,
+      "finalLoss": 2.3346657940237492e-11,
+      "predictions": [
+        3.337860107421875e-06,
+        0.999993622303009,
+        0.9999937415122986,
+        1.5497207641601562e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 79,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 7.662089958504481e-06,
+      "firstUpdateMaxError": 1.0127424010519803e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 6,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-7",
+      "initialWeights": [
+        -0.7812724113464355,
+        -0.7008667588233948,
+        0.763052225112915,
+        0.31844592094421387,
+        0.03431243076920509
+      ],
+      "finalWeights": [
+        -1.0549261569976807,
+        -1.0159015655517578,
+        1.0354129076004028,
+        -0.9330888986587524,
+        1.000349521636963
+      ],
+      "initialLoss": 0.48759886622428894,
+      "finalLoss": 1.9956480912242114e-11,
+      "predictions": [
+        3.6954879760742188e-06,
+        0.9999942779541016,
+        0.9999942183494568,
+        0
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 96,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 8.711940533201457e-06,
+      "firstUpdateMaxError": 2.926179154538744e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 7,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-8",
+      "initialWeights": [
+        -0.5499277114868164,
+        0.20030762255191803,
+        -0.31893667578697205,
+        0.31352686882019043,
+        0.13601456582546234
+      ],
+      "finalWeights": [
+        -0.9895272850990295,
+        1.0532275438308716,
+        -0.03185015544295311,
+        0.9595074653625488,
+        -0.0009715041960589588
+      ],
+      "initialLoss": 0.309204638004303,
+      "finalLoss": 3.417710125325213e-12,
+      "predictions": [
+        1.8512946553528309e-06,
+        0.999998152256012,
+        0.999998152256012,
+        1.8480350263416767e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 105,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 4.260605478645374e-06,
+      "firstUpdateMaxError": 1.0201828715139527e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 8,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    },
+    {
+      "name": "xor-random-9",
+      "initialWeights": [
+        -0.48203372955322266,
+        0.5619372725486755,
+        -0.573174238204956,
+        0.514674723148346,
+        0.35808703303337097
+      ],
+      "finalWeights": [
+        -0.9111413359642029,
+        1.1504733562469482,
+        -0.11966609209775925,
+        0.9539729952812195,
+        -0.013658971525728703
+      ],
+      "initialLoss": 0.23205319046974182,
+      "finalLoss": 3.472502016835244e-12,
+      "predictions": [
+        1.8971040844917297e-06,
+        0.9999980926513672,
+        0.9999982118606567,
+        1.8589198589324951e-06
+      ],
+      "nodes": {
+        "DelayNode": 5,
+        "AudioBufferSourceNode": 5,
+        "GainNode": 87,
+        "ConstantSourceNode": 12,
+        "ChannelMergerNode": 1
+      },
+      "renderMs": 80,
+      "sampleRate": 32768,
+      "blockSize": 128,
+      "referenceMaxError": 4.30764470182865e-06,
+      "firstUpdateMaxError": 2.9284089486658615e-08,
+      "blockMaxSpread": 0,
+      "passed": true,
+      "steps": 5000,
+      "learningRate": 0.03,
+      "seed": 9,
+      "labels": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:159.0) Gecko/20100101 Firefox/159.0"
+    }
+  ]
+}

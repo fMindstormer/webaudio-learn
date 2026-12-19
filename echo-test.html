@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay identification checks · Audio / Learn</title>
+<h1>Delay identification checks</h1>
+<p>One new training and validation pair per delay, followed by 32 negative controls. No musical playback or deep network fitting.</p>
+<pre id="status">Starting native graphs…</pre>
+<script src="browser-report.js"></script>
+<script src="build-info.js"></script>
+<script src="engine.js"></script>
+<script src="stream-reference.js"></script>
+<script src="echo-data.js"></script>
+<script src="echo-search.js"></script>
+<script src="echo-engine.js"></script>
+<script>
+(async () => {
+  const status = document.getElementById('status');
+  const cases = [], D = EchoData, E = EchoEngine;
+  const report = { userAgent:navigator.userAgent, provenance:AudioLearnBuild, cases, ok:false };
+  try {
+    for (let i=0; i<160; i++) {
+      const seed = 923456 + 3*i;
+      const lag = i<128 ? D.lagAt(i) : i<144 ? 0 : D.lagAt((i-144)*8)+17;
+      const run = await E.discover(lag,seed);
+      const { found, gap, first, second } = E.decision(run);
+      const { passed, updateMax, predictionMax, drift, renderMs, auditedUpdates } = run;
+      cases.push({ seed, lag, found, gap, first, second, passed, updateMax, predictionMax, drift, renderMs,
+        auditedUpdates, correct: found===(i<128 ? lag : null) });
+      status.textContent = 'Checked '+(i+1)+' / 160 recordings';
+    }
+    report.ok=cases.every(c=>c.passed && c.correct);
+  } catch (error) { report.error=String(error); }
+  report.completedAt=new Date().toISOString();
+  status.textContent=JSON.stringify(report,null,2);
+  document.title=(report.ok?'PASS':'FAIL')+' · Delay checks';
+  await BrowserReports.finish(report);
+})();
+</script>
+</html>

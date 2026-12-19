@@ -1,0 +1,28 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-and-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      # No dependencies to install. Native browser verification is a separate
+      # manual procedure; this job checks the mathematical reference and files.
+      - name: Mathematical references, syntax, and saved artifacts
+        run: npm test
+      - name: Local server syntax
+        run: python -m py_compile serve.py

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 337-parameter neural network trained entirely by native Web Audio nodes. Watch the verified run, inspect one weight update, and compare musical snapshots of learning.">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Audio / Learn — A neural network inside a sound engine</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stream.css">
+  <link rel="stylesheet" href="inspection.css">
+  <script src="build-info.js" defer></script>
+  <script src="stream-reference.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="stream-state.js" defer></script>
+  <script src="stream-engine.js" defer></script>
+  <script src="sonification.js" defer></script>
+  <script src="inspection.js" defer></script>
+  <script src="stream-ui.js" defer></script>
+</head>
+<body class="stream-page">
+<main>
+  <header class="masthead">
+    <a href="./" class="wordmark"><span class="mark" aria-hidden="true">≋</span> AUDIO / LEARN</a>
+    <nav class="experiment-links"><a href="./" class="back-link">Live echo ↗</a><a href="xor.html" class="back-link">Minimal XOR ↗</a></nav>
+  </header>
+  <section class="hero stream-hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">A NEURAL NETWORK, BUILT FROM AUDIO NODES</p>
+      <h1 id="title">A sound engine.<br><em>A learning machine.</em></h1>
+      <p class="lede">Volume controls multiply. Mixers add. Delays remember. Together, they train a 337-parameter network to separate two interlocking moons.</p>
+      <div class="hero-actions">
+        <button type="button" id="watch-replay" class="watch-button" disabled><span aria-hidden="true">▶</span> Watch it learn <small>15 seconds</small></button>
+        <a href="#run-yourself" class="quiet-link">Run it yourself <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="watch-caption" class="hero-caption"><span class="recorded-pill">Recorded example</span> Sound off · choose a musical snapshot below.</p>
+    </div>
+    <aside class="architecture" aria-labelledby="patch-title">
+      <p class="eyebrow" id="patch-title">THE AUDIO PATCH</p>
+      <div class="patch-forward" aria-label="Gain multiplies inputs and weights, the mixer adds them, and the waveshaper applies a nonlinear activation.">
+        <div class="patch-node"><span aria-hidden="true">×</span><strong>Gain</strong><small>multiply</small></div>
+        <span class="patch-arrow" aria-hidden="true">→</span>
+        <div class="patch-node"><span aria-hidden="true">Σ</span><strong>Mixer</strong><small>add</small></div>
+        <span class="patch-arrow" aria-hidden="true">→</span>
+        <div class="patch-node"><span aria-hidden="true">∿</span><strong>Waveshaper</strong><small>activate</small></div>
+      </div>
+      <div class="patch-return"><span class="return-arrow" aria-hidden="true">↶</span><div class="patch-node memory-node"><span aria-hidden="true">↺</span><strong>Delay</strong><small>remember weights</small></div><p>Gradients update the weights.<br>The delayed state feeds the next example.</p></div>
+      <p class="patch-caption">A representative path through the graph. The full trainer uses 5,348 native nodes, including its memory and audit recording.</p>
+      <span class="silent-note">2 inputs · 16 + 16 hidden neurons · 1 output</span>
+    </aside>
+  </section>
+
+  <section class="stream-results" aria-labelledby="results-title">
+    <div class="section-heading"><div><p class="eyebrow">01 / WATCH THE CAPTURED RUN</p><h2 id="results-title">A boundary, built from examples.</h2></div><span id="stream-run-label" class="small-note">Loading the recorded example…</span></div>
+    <div id="stream-audit" class="stream-audit pending" role="status"><span id="stream-audit-mark" aria-hidden="true">○</span><div><strong id="stream-audit-title">Loading captured weights and their audit</strong><p id="stream-audit-detail">The saved run will appear automatically. No fresh training or sound starts on page load.</p></div></div>
+    <div class="stream-grid">
+      <div class="boundary-panel">
+        <div class="plot-title"><h3>Learned decision boundary</h3><div class="point-controls" role="group" aria-label="Examples to display"><button type="button" data-points="train" class="selected" aria-pressed="true">Train</button><button type="button" data-points="test" aria-pressed="false">Held out</button><button type="button" data-points="both" aria-pressed="false">Both</button></div></div>
+        <div class="boundary-wrap"><canvas id="boundary" role="img" aria-label="Decision boundary and two classes of points; the recorded example is loading"></canvas></div>
+        <div class="boundary-key"><span><i class="class-one"></i> Class −1</span><span><i class="class-two"></i> Class +1</span><span id="point-count">Loading examples…</span></div>
+        <div class="replay-control">
+          <button type="button" id="replay" disabled aria-label="Play captured training checkpoints">▶</button>
+          <div class="scrubber"><div class="scrubber-label"><span>REPLAY OF CAPTURED TRAINING</span><output id="checkpoint-label" for="checkpoint">— updates</output></div><input id="checkpoint" type="range" min="0" max="1" step="1" value="0" disabled aria-label="Captured training checkpoint"><div class="scrubber-ends"><span>Initial weights</span><span>Final weights</span></div></div>
+        </div>
+        <div class="music-comparison">
+          <div class="music-heading"><strong>Hear the same phrase at three checkpoints</strong><span>8 probes · one fixed checkpoint per phrase</span></div>
+          <div class="music-controls">
+            <div class="music-stages" role="group" aria-label="Compare musical checkpoints">
+              <button type="button" id="listen-before" class="listen-button" data-listen-stage="before" disabled aria-pressed="false"><span aria-hidden="true">♫</span> Before</button>
+              <button type="button" id="listen-halfway" class="listen-button" data-listen-stage="halfway" disabled aria-pressed="false"><span aria-hidden="true">♫</span> Halfway</button>
+              <button type="button" id="listen-after" class="listen-button" data-listen-stage="after" disabled aria-pressed="false"><span aria-hidden="true">♫</span> After</button>
+            </div>
+            <button type="button" id="music-stop" class="music-stop" disabled aria-label="Stop musical phrase"><span aria-hidden="true">■</span> Stop</button>
+            <label for="music-volume">Volume <input id="music-volume" type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
+          </div>
+          <span id="music-note" class="music-note" aria-hidden="true"></span>
+          <p id="music-status" class="music-status" role="status">Choose Before, Halfway or After to hear a complete 4.3-second phrase. Playback is always opt-in.</p>
+          <details class="music-explanation"><summary>What am I hearing?</summary><p>Each button plays the same eight-note pentatonic motif, using the same eight probe points and holding one checkpoint for the whole phrase. Predicted class chooses a low wooden tone or a higher bell; prediction strength shapes the attack and overtone. Numbered markers connect the notes to their inputs.</p><p>This musical mapping presents captured predictions. Training itself is silent, and a confidently wrong prediction can sound equally clear.</p></details>
+        </div>
+      </div>
+      <aside class="results-sidebar">
+        <div class="accuracy-grid"><div class="accuracy-item"><span>HELD-OUT AT THIS CHECKPOINT</span><strong id="test-accuracy">—</strong><small>Examples never used for updates</small></div><div class="accuracy-item"><span>TRAINING AT THIS CHECKPOINT</span><strong id="train-accuracy">—</strong><small>Matches the displayed boundary</small></div></div>
+        <p id="accuracy-baseline" class="accuracy-baseline">Initial and final accuracy appear with the recording.</p>
+        <div class="stream-loss-panel"><div class="plot-title"><h3>Training loss</h3><span>HALF-MSE · LOG SCALE</span></div><div class="loss-wrap"><canvas id="stream-loss" role="img" aria-label="Half the training mean squared error at captured checkpoints, on a logarithmic scale"></canvas></div><div class="loss-endpoints"><span>Initial <strong id="stream-initial-loss">—</strong></span><span>Final <strong id="stream-final-loss">—</strong></span></div></div>
+        <dl class="run-facts"><div><dt>Trainable parameters</dt><dd id="stream-parameters">337</dd></div><div><dt>Native audio nodes</dt><dd id="stream-nodes">—</dd></div><div><dt>Original audio render</dt><dd id="stream-render-time">—</dd></div><div><dt>Original reference audit</dt><dd id="stream-audit-time">—</dd></div></dl>
+        <button type="button" id="stream-export" class="export-button" disabled title="Export the displayed run, including captured weights, metrics and settings"><span>Export run JSON</span><span aria-hidden="true">↓</span></button>
+      </aside>
+    </div>
+    <div class="recorded-option"><button type="button" id="stream-load" class="recorded-button">Reload recorded example <span aria-hidden="true">↗</span></button><p>Restore the saved Chromium run, or retry if loading failed.</p></div>
+  </section>
+
+  <section class="mechanism-section" aria-labelledby="mechanism-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / INSPECT THE AUDIO COMPUTATION</p><h2 id="mechanism-title">Follow one weight into its next update.</h2></div><p class="small-note">Captured native state, checked against an independent reference.</p></div>
+    <p class="mechanism-intro">The audio graph performs predictions, backpropagation and weight updates. Inspect the first recorded update to see which values came from the renderer and how the reference checks them.</p>
+    <div id="update-inspector"><p class="inspector-placeholder">The weight inspector will appear when the recorded run has loaded.</p></div>
+  </section>
+
+  <section class="run-section" id="run-yourself" aria-labelledby="run-title">
+    <details class="run-yourself">
+      <summary><span><span class="eyebrow">03 / RUN IT YOURSELF</span><span id="run-title" class="run-summary-title">Try the audio engine in your browser.</span></span><span class="run-summary-note">Quick verification or a full fresh run <span aria-hidden="true">＋</span></span></summary>
+      <div class="run-content">
+        <div class="quick-check"><div><h3>Verify 300 native updates</h3><p>A short fresh run checks the update calculation in your browser. It does not retrain the complete recorded boundary.</p></div><button type="button" id="quick-verify" class="recorded-button">Run a quick native check <span aria-hidden="true">↗</span></button></div>
+        <p id="quick-status" class="status" role="status" aria-live="polite">Ready to run a fresh numerical check.</p>
+        <a id="quick-download" class="quiet-link" hidden download="audio-learn-quick-check.json">Download quick-check report <span aria-hidden="true">↓</span></a>
+        <div class="full-run-heading"><h3>Train a new classifier</h3><p>New seed, new examples and starting weights. A 20,000-update run may take a few minutes.</p></div>
+        <form id="stream-form" class="stream-form">
+          <label>Experiment seed<input id="stream-seed" type="number" min="0" max="4294967295" step="1" value="1" required></label>
+          <label>Training updates<select id="stream-steps"><option value="10000">10,000</option><option value="20000" selected>20,000</option><option value="50000">50,000</option></select></label>
+          <label>Learning rate<input id="stream-rate" type="number" value="0.02" min="0" max="0.1" step="any" required></label>
+          <button type="submit" id="stream-train" class="train-button"><span>Train in the audio engine</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="stream-status" class="status" role="status" aria-live="polite">Loading a recorded run. Training has not started.</p>
+        <p class="stream-runtime-note">Keep this page open until rendering and its numerical audit finish. JavaScript supplies the setup and audits the completed render; it does not perform the native training updates.</p>
+      </div>
+    </details>
+  </section>
+  <footer><p>This is an experimental use of Web Audio. A recorded result describes its original run; fresh training checks the current browser. Safari remains untested.</p><a href="docs/EXPERIMENTS.md">Read the experiment notes <span aria-hidden="true">↗</span></a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Streamed native audio training tests</title>
+<h1>337-parameter native audio training</h1><pre id="status">Preparing…</pre>
+<script src="browser-report.js"></script><script src="engine.js"></script><script src="stream-reference.js"></script>
+<script src="stream-state.js"></script><script src="stream-engine.js"></script>
+<script>
+(async()=>{
+  const cases=[];
+  const quick=new URLSearchParams(location.search).has('quick');
+  const configs=[
+    {name:'first update',steps:1},
+    {name:'zero learning rate',steps:32,learningRate:0},
+    {name:'short stream',steps:300},
+    ...(!quick ? [{name:'moons seed1',steps:20000,seed:1},{name:'moons seed2',steps:10000,seed:2},{name:'circles',steps:10000,seed:1,dataset:'circles'}] : []),
+  ];
+  try {
+    for(const config of configs){
+      const result=await StreamAudio.train({...config,onProgress:message=>{document.getElementById('status').textContent=config.name+'\n'+message+'\n'+JSON.stringify(cases.map(({initialWeights,finalWeights,...item})=>item),null,2);}});
+      const {snapshots,trainData,testData,...summary}=result;
+      const checksPassed=result.passed && (config.steps<10000 || result.testAccuracy>.95)
+        && (config.learningRate!==0 || result.finalWeights.every((w,i)=>w===result.initialWeights[i]));
+      cases.push({name:config.name,...summary,checksPassed});
+      await BrowserReports.progress(cases.at(-1));
+    }
+    const report={ok:cases.every(c=>c.checksPassed),cases};
+    document.getElementById('status').textContent=JSON.stringify({...report,cases:cases.map(({initialWeights,finalWeights,...item})=>item)},null,2);
+    await BrowserReports.finish(report);
+  }catch(error){const report={ok:false,error:error.stack,cases};document.getElementById('status').textContent=JSON.stringify({...report,cases:cases.map(({initialWeights,finalWeights,...item})=>item)},null,2);await BrowserReports.finish(report);}
+})();
+</script>

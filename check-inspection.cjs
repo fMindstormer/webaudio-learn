@@ -1,0 +1,37 @@
+'use strict';
+const assert = require('node:assert/strict');
+const R = require('./stream-reference.js');
+const I = require('./inspection.js');
+const report = require('./results/stream-chromium.json');
+const { result, configuration } = report;
+let maximumError = 0;
+for (let parameter = 0; parameter < R.parameterCount; parameter++) {
+  const inspected = I.inspectFirstUpdate(result, configuration, parameter);
+  assert.equal(inspected.before, result.snapshots.find(s => s.step === 0).weights[parameter]);
+  assert.equal(inspected.actual, result.snapshots.find(s => s.step === 1).weights[parameter]);
+  assert.equal(inspected.expected, inspected.before - configuration.learningRate * inspected.gradient);
+  assert(inspected.withinTolerance);
+  maximumError = Math.max(maximumError, inspected.difference);
+}
+assert.equal(I.representatives.length, 6);
+assert.equal(new Set(I.representatives.map(x => x.index)).size, 6);
+assert.throws(() => I.inspectFirstUpdate(result, configuration, 337), /valid parameter/);
+assert.throws(() => I.inspectFirstUpdate({ ...result, snapshots: result.snapshots.filter(s => s.step !== 1) }, configuration), /capture at update 1/);
+assert.throws(() => I.inspectFirstUpdate(result, { ...configuration, seed: 2 }), /seed does not match/);
+assert.throws(() => I.inspectFirstUpdate(result, { ...configuration, learningRate: .1 }), /learning rate does not match/);
+const wrongData = result.trainData.map(point => ({ x: point.x.slice(), y: point.y }));
+wrongData[100].y *= -1;
+assert.throws(() => I.inspectFirstUpdate({ ...result, trainData: wrongData }, configuration), /does not match the seeded stream/);
+const nonfinite = result.snapshots.map(s => ({ ...s, weights: s.weights.slice() }));
+nonfinite.find(s => s.step === 1).weights[0] = NaN;
+assert.throws(() => I.inspectFirstUpdate({ ...result, snapshots: nonfinite }, configuration), /finite native capture/);
+const changed = result.snapshots.map(s => ({ ...s, weights: s.weights.slice() }));
+changed.find(s => s.step === 1).weights[0] += .01;
+assert.equal(I.inspectFirstUpdate({ ...result, snapshots: changed }, configuration).withinTolerance, false);
+const old = I.historySummary(require('./diagnostics/stream-4phase-chromium.json'), 4);
+const fixed = I.historySummary(require('./results/stream-quick-chromium.json'), 6);
+assert(old.finalTrainLoss < old.initialTrainLoss && fixed.finalTrainLoss < fixed.initialTrainLoss);
+assert.equal(old.passed, false); assert.equal(fixed.passed, true);
+assert(old.oneStepMaxError > I.tolerance && fixed.oneStepMaxError < I.tolerance);
+assert.throws(() => I.historySummary({}, 6), /incomplete/);
+console.log(`PASS: first-update inspection matches all ${R.parameterCount} captured parameters (max error ${maximumError.toExponential(2)}); missing/mismatched captures rejected; historical audit contrast verified.`);

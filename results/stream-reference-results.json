@@ -1,0 +1,292 @@
+{
+  "description": "Pure JavaScript mathematical reference only; not native audio engine results.",
+  "parameterCount": 337,
+  "gradientCheck": {
+    "epsilon": 0.001,
+    "maxAbsoluteError": 0.000013360389512218074,
+    "parametersChecked": 337,
+    "tolerance": 0.00005,
+    "passed": true
+  },
+  "cases": [
+    {
+      "initialTrain": {
+        "loss": 0.7403307169278178,
+        "mse": 1.4806614338556356,
+        "accuracy": 0.140625,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.7560792394931838,
+        "mse": 1.5121584789863676,
+        "accuracy": 0.1396484375,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.026390977484900623,
+        "mse": 0.052781954969801245,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.024765136539866305,
+        "mse": 0.04953027307973261,
+        "accuracy": 1,
+        "count": 1024
+      },
+      "seed": 1,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "moons",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.4556384322768146,
+        "mse": 0.9112768645536292,
+        "accuracy": 0.703125,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.4805118963440768,
+        "mse": 0.9610237926881536,
+        "accuracy": 0.6787109375,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.01451833485428211,
+        "mse": 0.02903666970856422,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.020210673591053628,
+        "mse": 0.040421347182107256,
+        "accuracy": 0.9990234375,
+        "count": 1024
+      },
+      "seed": 2,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "moons",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.4949630795765197,
+        "mse": 0.9899261591530394,
+        "accuracy": 0.625,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.49344924914786126,
+        "mse": 0.9868984982957225,
+        "accuracy": 0.6552734375,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.012728285383384707,
+        "mse": 0.025456570766769413,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.017996950733899376,
+        "mse": 0.03599390146779875,
+        "accuracy": 1,
+        "count": 1024
+      },
+      "seed": 3,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "moons",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.49939941637720997,
+        "mse": 0.9987988327544199,
+        "accuracy": 0.56640625,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.539198644884636,
+        "mse": 1.078397289769272,
+        "accuracy": 0.48046875,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.014450250359385726,
+        "mse": 0.02890050071877145,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.016097650850236594,
+        "mse": 0.03219530170047319,
+        "accuracy": 1,
+        "count": 1024
+      },
+      "seed": 1,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "circles",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.5769700338357235,
+        "mse": 1.153940067671447,
+        "accuracy": 0.48046875,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.5440558782692104,
+        "mse": 1.0881117565384208,
+        "accuracy": 0.513671875,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.013046996452593374,
+        "mse": 0.02609399290518675,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.014344576498308581,
+        "mse": 0.028689152996617163,
+        "accuracy": 1,
+        "count": 1024
+      },
+      "seed": 2,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "circles",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.5146794901340356,
+        "mse": 1.0293589802680712,
+        "accuracy": 0.48828125,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.5048422304953445,
+        "mse": 1.009684460990689,
+        "accuracy": 0.5029296875,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.011129267888858397,
+        "mse": 0.022258535777716793,
+        "accuracy": 1,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.014826053080780452,
+        "mse": 0.029652106161560905,
+        "accuracy": 1,
+        "count": 1024
+      },
+      "seed": 3,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "circles",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.5591173603271696,
+        "mse": 1.1182347206543393,
+        "accuracy": 0.4609375,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.5337469814304039,
+        "mse": 1.0674939628608078,
+        "accuracy": 0.5068359375,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.036551798069632574,
+        "mse": 0.07310359613926515,
+        "accuracy": 0.984375,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.0808440483360733,
+        "mse": 0.1616880966721466,
+        "accuracy": 0.9453125,
+        "count": 1024
+      },
+      "seed": 1,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "xor",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.5645163513523862,
+        "mse": 1.1290327027047724,
+        "accuracy": 0.51171875,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.5759185998684049,
+        "mse": 1.1518371997368098,
+        "accuracy": 0.5,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.062301587510490385,
+        "mse": 0.12460317502098077,
+        "accuracy": 0.98046875,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.06829356054986355,
+        "mse": 0.1365871210997271,
+        "accuracy": 0.9638671875,
+        "count": 1024
+      },
+      "seed": 2,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "xor",
+      "parameterCount": 337
+    },
+    {
+      "initialTrain": {
+        "loss": 0.5019618180620267,
+        "mse": 1.0039236361240533,
+        "accuracy": 0.5,
+        "count": 256
+      },
+      "initialTest": {
+        "loss": 0.5166347107960857,
+        "mse": 1.0332694215921714,
+        "accuracy": 0.494140625,
+        "count": 1024
+      },
+      "train": {
+        "loss": 0.04084805578339286,
+        "mse": 0.08169611156678572,
+        "accuracy": 0.97265625,
+        "count": 256
+      },
+      "test": {
+        "loss": 0.05769919093957706,
+        "mse": 0.11539838187915412,
+        "accuracy": 0.9658203125,
+        "count": 1024
+      },
+      "seed": 3,
+      "steps": 20000,
+      "learningRate": 0.02,
+      "dataset": "xor",
+      "parameterCount": 337
+    }
+  ]
+}

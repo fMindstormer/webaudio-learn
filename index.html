@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Audio / Learn — Teach a sound engine to echo</title>
+  <meta name="description" content="Your browser trains 128 tiny neural networks with native audio nodes. Listen to them learn a distorted echo and hear what they missed.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="build-info.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="echo-data.js"></script>
+  <script defer src="studio-engine.js"></script>
+  <script defer src="studio-audio.js"></script>
+  <script defer src="studio-ui.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">≋</span> AUDIO / LEARN</a>
+    <nav aria-label="Experiments"><a href="echo.html">Deep echo</a><a href="stream.html">Two moons</a><a href="xor.html">XOR</a></nav>
+  </header>
+  <section class="headline">
+    <div>
+      <p class="eyebrow">NATIVE WEB AUDIO　 /　 LIVE EXPERIMENT</p>
+      <h1>Teach a sound engine<br> <em>to echo.</em></h1>
+    </div>
+    <div class="lead">
+      <p>Each audio block updates 128 neurons in parallel, one per sample position. Each tries a different delay. Hear the winner copy an echo on music it never trained on.</p>
+      <div class="row tours">
+        <button class="primary" id="tour" disabled>▶　Hear it learn</button>
+        <button id="residual" disabled>▶　Hear the error disappear</button>
+      </div>
+    </div>
+  </section>
+  <section id="listen" class="console" aria-label="Listening comparison">
+    <div class="toolbar">
+      <div class="row"><span class="label">INPUT</span><div class="sources" role="group" aria-label="Input sound">
+        <button data-clip="pluck" aria-pressed="true">Plucks</button><button data-clip="keys" aria-pressed="false">Keys</button>
+        <button id="local" title="First three seconds of a local clip, up to 12 MB" aria-pressed="false">＋ Your audio</button><input type="file" id="file" accept="audio/*" hidden>
+      </div></div>
+      <div class="row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="55"><button id="loop" aria-pressed="false">↻　Loop</button><button id="stop" disabled>■　Stop</button></div>
+    </div>
+    <div id="tracks"></div>
+    <div class="transport">
+      <div><label for="stage" class="label">TRAINING STEP</label><output id="step" for="stage">4,096</output></div>
+      <div class="scrub"><input type="range" id="stage" min="0" max="5" step="1" value="5" disabled>
+        <div class="ticks" aria-hidden="true"><span>8</span><span>32</span><span>128</span><span>512</span><span>2,048</span><span>4,096</span></div></div>
+      <div class="error-stat"><span class="label">COPY ERROR</span><strong id="error">—</strong></div>
+    </div>
+    <div class="bottom"><span role="status" id="player">Training in this tab…</span><button id="compare" hidden></button><button id="save" disabled>Save comparison ↓</button></div>
+  </section>
+  <p id="file-note" hidden></p>
+  <div class="under"><p id="status" role="status">Building the audio graph…</p><a href="assets/hear-it-learn.wav" id="fallback" hidden>Hear the recorded comparison ↗</a></div>
+  <section class="lab" aria-label="Training experiment">
+    <div class="settings">
+      <p class="eyebrow">01　 /　 THE TARGET</p>
+      <h2>Change the effect</h2>
+      <p>Set the target, then let the models infer it from paired noise recordings. They never train on the music.</p>
+      <label for="mode">Effect</label>
+      <select id="mode">
+        <option value="soft">Soft-clipped echo</option>
+        <option value="mix">Harder · add dry signal</option>
+        <option value="off">Between delay taps</option>
+        <option value="none">No echo</option>
+      </select>
+      <div class="slider"><label for="lag">Delay</label><output for="lag" id="lag-val"></output></div>
+      <input type="range" id="lag" min="1" max="128" value="48">
+      <div class="slider"><label for="drive">Input gain</label><output for="drive" id="drive-val"></output></div>
+      <input type="range" id="drive" min="1.5" max="3.6" value="2.8" step=".05">
+      <div class="slider"><label for="echo">Echo gain</label><output for="echo" id="echo-val"></output></div>
+      <input type="range" id="echo" min="1.2" max="2.4" value="1.65" step=".05">
+      <div class="row actions"><button id="shuffle" class="primary">Shuffle effect</button><button id="reset">Reset</button></div>
+    </div>
+    <div class="discovery">
+      <p class="eyebrow">02　 /　 THE RESULT</p>
+      <h2 id="found">Looking for the delay…</h2>
+      <p id="verdict"></p>
+      <div class="chart">
+        <div class="chart-title"><span>Validation error by delay</span><span>Lower is better ↓</span></div>
+        <canvas id="landscape" role="img" aria-label="Delay search"></canvas>
+        <div class="ticks"><span>3.91 ms</span><span>125</span><span>250</span><span>375</span><span>500 ms</span></div>
+      </div>
+      <p id="coefficients"></p>
+      <div class="row actions"><button id="json" disabled>Save measurements ↓</button><a href="#listen" id="return">Back to listening ↑</a></div>
+    </div>
+  </section>
+  <section class="notes">
+    <details><summary>How does the sound engine learn?</summary>
+      <a href="assets/audio-graph.svg" class="diagram"><img src="assets/audio-graph.svg" loading="lazy" alt="Each sample position tests a delay. Gain nodes combine two inputs, a waveshaper predicts the echo and a feedback delay returns both updated weights for the next block."></a>
+      <p>Each of 128 positions in a block of audio samples carries one neuron. Its prediction is <code>tanh(a × now + b × past)</code>. Every neuron starts at zero and gets a different delay. Gains multiply, connections sum, a waveshaper bends the signal and a feedback delay stores the two weights.</p>
+      <p>The audio renderer performs 4,096 gradient updates per neuron, then holds the weights fixed for 1,024 new examples. JavaScript prepares input buffers, checks each update and selects the lowest validation error. A second native render plays the winning neuron at six stages of training. The winner is selected after training and stays the same as you scrub.</p>
+      <p>In the default experiment we give the model the correct form of the effect. It has to discover the delay and two gains. The harder mix adds 32% dry signal outside the nonlinearity. The between-taps effect shifts the target by 17 samples, outside the search grid. When the top two errors are within five percentage points, the demo reports no clear match and lets you hear the best attempt.</p>
+    </details>
+    <details><summary>What am I hearing?</summary>
+      <p>Input is the clean instrument. Target is the effect you set. Copy is the selected checkpoint applied to the same sound. Difference subtracts the copy from the target at the same gain. A good match can leave near silence. Copy error is the RMS of that difference divided by the target RMS, measured before playback fades. This is a waveform comparison, not a listening score.</p>
+      <p>The first tour plays the target and two copies. The second plays only the difference after 8, 128, 512 and 4,096 updates. The playback gain stays fixed. Try the harder mix to hear the part the neuron still misses.</p>
+      <p>Turn on Loop and play a track. Switch tracks or move the training slider to compare the same passage without restarting. Choose “Your audio” to process the first three seconds of a local clip in mono. The audio stays in this tab. The WAV export contains the input, target, selected copy and difference at four-second intervals. The measurements export contains settings and numerical results only.</p>
+    </details>
+  </section>
+  <footer><p>Try a larger model that also learns the shape of the distortion.</p><a href="echo.html">Explore the 337-parameter network →</a></footer>
+</main>
+</body>
+</html>

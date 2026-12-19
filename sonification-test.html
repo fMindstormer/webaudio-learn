@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonification check · Audio Learn</title>
+<style>body{max-width:760px;margin:50px auto;padding:0 24px;font:16px/1.6 system-ui;background:#f9f8ef;color:#244338}audio{width:100%}pre{white-space:pre-wrap;font-size:12px}a{color:inherit}section{margin:26px 0;padding:18px;border:1px solid #bdc7ba;border-radius:12px}h2{margin:0 0 8px;font-size:20px}section p{margin:8px 0}</style>
+<h1>One phrase, three checkpoints</h1>
+<p>Each recording holds one checkpoint fixed for eight notes. Before, Halfway and After use the same spatial probes, pentatonic motif, order, tempo and volume. Prediction sign chooses the register; prediction strength changes the attack and overtone.</p>
+<p>This is a musical interpretation of saved predictions, separate from the audio graph that performs training. Rendering is silent; press a recording’s play control to listen.</p>
+<div id="previews"></div>
+<pre id="report">Rendering three matching phrases silently…</pre>
+<script src="stream-reference.js"></script>
+<script src="sonification.js"></script>
+<script>
+(async () => {
+  const output = document.getElementById('report');
+  const urls = [];
+  window.addEventListener('pagehide', () => { for (const url of urls) URL.revokeObjectURL(url); }, {once:true});
+  function wavUrl(buffer) {
+    const bytes = new ArrayBuffer(44 + buffer.length * 4), view = new DataView(bytes);
+    const text = (offset, value) => { for(let i = 0; i < value.length; i++) view.setUint8(offset+i, value.charCodeAt(i)); };
+    text(0,'RIFF');view.setUint32(4,bytes.byteLength-8,true);text(8,'WAVE');text(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,2,true);view.setUint32(24,buffer.sampleRate,true);view.setUint32(28,buffer.sampleRate*4,true);view.setUint16(32,4,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,buffer.length*4,true);
+    for(let i=0;i<buffer.length;i++) for(let channel=0;channel<2;channel++) view.setInt16(44+(i*2+channel)*2,Math.round(Math.max(-1,Math.min(1,buffer.getChannelData(channel)[i]))*32767),true);
+    const url = URL.createObjectURL(new Blob([bytes],{type:'audio/wav'})); urls.push(url); return url;
+  }
+  function maxDifference(first, second) {
+    let maximum = 0;
+    for (let channel=0;channel<first.numberOfChannels;channel++) {
+      const a=first.getChannelData(channel), b=second.getChannelData(channel);
+      for(let i=0;i<a.length;i++) maximum=Math.max(maximum,Math.abs(a[i]-b[i]));
+    }
+    return maximum;
+  }
+  try {
+    const response = await fetch('results/stream-chromium.json');
+    if (!response.ok) throw new Error('Saved run unavailable.');
+    const report = await response.json(), result = report.result;
+    const first = result.snapshots[0], last = result.snapshots.at(-1), halfwayStep = (first.step + last.step) / 2;
+    const halfway = result.snapshots.reduce((closest, snapshot) => Math.abs(snapshot.step-halfwayStep)<Math.abs(closest.step-halfwayStep)?snapshot:closest, first);
+    const snapshots = [first, halfway, last], names = ['Before', 'Halfway', 'After'];
+    const options = {points:result.testData,forward:StreamReference.forward};
+    const phrases = [], maximumVolume = [];
+    for (const [i, snapshot] of snapshots.entries()) {
+      const phrase = await StreamSonification.renderPhrase({...options,snapshot});
+      phrases.push(phrase);
+      maximumVolume.push(await StreamSonification.renderPhrase({...options,snapshot,volume:1}));
+      const section=document.createElement('section'), heading=document.createElement('h2'), detail=document.createElement('p'), audio=document.createElement('audio'), download=document.createElement('a');
+      heading.textContent=names[i]; detail.textContent=`Step ${snapshot.step.toLocaleString()} · 8 notes · ${phrase.seconds.toFixed(2)} seconds`;
+      const url=wavUrl(phrase.buffer); audio.controls=true; audio.src=url; audio.setAttribute('aria-label',`Listen to the ${names[i].toLowerCase()} checkpoint phrase`);
+      download.href=url; download.download=`audio-learn-${names[i].toLowerCase()}.wav`; download.textContent='Download this phrase as WAV';
+      section.append(heading,detail,audio,download);document.getElementById('previews').append(section);
+    }
+    const muted = await StreamSonification.renderPhrase({...options,snapshot:first,volume:0});
+    const mutable = {...first,weights:first.weights.slice()};
+    const pending = StreamSonification.renderPhrase({...options,snapshot:mutable});
+    mutable.weights.fill(999); // A phrase must remain fixed while the native graph renders.
+    const detached = await pending;
+    const repeatRenderMaxDifference = maxDifference(phrases[0].buffer,detached.buffer);
+    // Independent native renders may differ in Float32 summation order. The
+    // mapped notes must match exactly; the samples must match within rounding.
+    const immutableCheckpoint = JSON.stringify(phrases[0].notes)===JSON.stringify(detached.notes)&&repeatRenderMaxDifference<1e-7;
+    const expectedOnsets = Array.from({length:8},(_,i)=>0.05+i*StreamSonification.beatSeconds);
+    const identicalProbes = phrases.every(p=>JSON.stringify(p.probes)===JSON.stringify(phrases[0].probes));
+    const identicalTiming = phrases.every(p=>p.notes.length===8 && p.notes.every((n,i)=>n.index===i&&n.onset===expectedOnsets[i]));
+    const fixedCheckpoints = phrases.every((p,i)=>p.notes.every(n=>n.checkpointStep===snapshots[i].step));
+    const bounded = phrases.every(p=>p.finite&&p.rms>0.001&&Math.abs(p.mean)<0.0001)&&maximumVolume.every(p=>p.finite&&p.peak<0.243);
+    const distinctSignals = {beforeHalfway:maxDifference(phrases[0].buffer,phrases[1].buffer),halfwayAfter:maxDifference(phrases[1].buffer,phrases[2].buffer)};
+    const summary = {
+      passed:identicalProbes&&identicalTiming&&fixedCheckpoints&&immutableCheckpoint&&bounded&&muted.peak===0&&Object.values(distinctSignals).every(d=>d>0),
+      seconds:StreamSonification.phraseSeconds,notesPerPhrase:8,checkpointSteps:snapshots.map(s=>s.step),
+      identicalProbes,identicalTiming,fixedCheckpoints,immutableCheckpoint,repeatRenderMaxDifference,mutedPeak:muted.peak,distinctSignals,
+      phrases:phrases.map((p,i)=>({name:names[i],step:snapshots[i].step,seconds:p.buffer.duration,peak:p.peak,rms:p.rms,mean:p.mean,maximumVolumePeak:maximumVolume[i].peak,notes:p.notes})),
+      userAgent:navigator.userAgent
+    };
+    output.textContent=JSON.stringify(summary,null,2);document.title=summary.passed?'PASS · Sonification check':'FAIL · Sonification check';
+  } catch (error) { output.textContent=JSON.stringify({passed:false,error:String(error)},null,2);document.title='FAIL · Sonification check'; }
+})();
+</script>
+</html>

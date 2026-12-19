@@ -1,0 +1,233 @@
+{
+  "ok": false,
+  "provenance": {
+    "version": "0.2.0",
+    "coreSourceSha256": "82fa7ce56bff56cec732da51630861ac7c17e1498830feafafa34788196bad97",
+    "files": {
+      "echo-data.js": "6398a509d6367acf9ffe030dcdc1760204b24aee59daac4a7540ba4a417f26c9",
+      "echo-engine.js": "32bb65776bfb96bc23529a74624d34db3fcfd758f2e2fc82666d8a694df1676b",
+      "echo-search.js": "2fca5f1060d4e49ed2957db2d37bb8d16e21a9570c2b08a8314b0fc3efa14801",
+      "engine.js": "bd91ea71cb4d454844e2a5e9bc6d3131404ee5b515f8052e9c5ad72049b54f5f",
+      "stream-engine.js": "674414e10fb08f75c051e3ea2c45623a7b9bdbc827a0f09a3320149afb7889bd",
+      "stream-reference.js": "cafd98b0f2cd1dfa55cdf4acdac04c5b0ff607c3b6512ee8a4bde02bf1505c4d",
+      "stream-state.js": "95c1bcc028e6914e4a9ea5bcdac17da45890dc431cc54a2ebfce18583445f375",
+      "studio-audio.js": "9de681120ad5cc736a0557116585700be8cf688517c4ae19f8b1d013b1d16a9d",
+      "studio-engine.js": "ee2f1a771de94d376ca776b489fddd05cf5b015e85a65a8811a0cd5569bac8c9",
+      "studio-ui.js": "df4d3602a385cd6c6d809f6fc93e680059fed0a2bf0c5e26ad683a145a57ffcf"
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+  "cases": [
+    {
+      "settings": {
+        "lag": 125,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293713
+      },
+      "found": 125,
+      "gap": 0.4999611583790929,
+      "updateMax": 1.44698014903355e-7,
+      "predictionMax": 5.149757436317959e-7,
+      "drift": 0,
+      "renderMs": 93,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 250,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293720
+      },
+      "found": 250,
+      "gap": 0.5069559559271426,
+      "updateMax": 1.5085120175228894e-7,
+      "predictionMax": 5.415277035680788e-7,
+      "drift": 0,
+      "renderMs": 48,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 375,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293727
+      },
+      "found": 375,
+      "gap": 0.5198998337858826,
+      "updateMax": 1.4968111772262205e-7,
+      "predictionMax": 5.625404317782801e-7,
+      "drift": 0,
+      "renderMs": 49,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 500,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293734
+      },
+      "found": 500,
+      "gap": 0.5286920721662737,
+      "updateMax": 1.610718416422685e-7,
+      "predictionMax": 5.530500788997195e-7,
+      "drift": 0,
+      "renderMs": 44,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 625,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293741
+      },
+      "found": 625,
+      "gap": 0.5082171495532295,
+      "updateMax": 1.5938676867222057e-7,
+      "predictionMax": 5.037039551847311e-7,
+      "drift": 0,
+      "renderMs": 46,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 750,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293748
+      },
+      "found": 750,
+      "gap": 0.520970375429286,
+      "updateMax": 1.4729776820487928e-7,
+      "predictionMax": 5.40948042061784e-7,
+      "drift": 0,
+      "renderMs": 47,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 875,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293755
+      },
+      "found": 875,
+      "gap": 0.5134223689133753,
+      "updateMax": 1.5309810263985923e-7,
+      "predictionMax": 5.315558111920055e-7,
+      "drift": 0,
+      "renderMs": 45,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1000,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293762
+      },
+      "found": 1000,
+      "gap": 0.5250089616446855,
+      "updateMax": 1.4918284740872423e-7,
+      "predictionMax": 5.787113998706461e-7,
+      "drift": 0,
+      "renderMs": 55,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1125,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293769
+      },
+      "found": 1125,
+      "gap": 0.49701628819874794,
+      "updateMax": 1.634800605998521e-7,
+      "predictionMax": 5.665873739346683e-7,
+      "drift": 0,
+      "renderMs": 57,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1250,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293776
+      },
+      "found": 1250,
+      "gap": 0.5306842495831027,
+      "updateMax": 1.6323167706389086e-7,
+      "predictionMax": 5.077643902839934e-7,
+      "drift": 0,
+      "renderMs": 51,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1375,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293783
+      },
+      "found": 1375,
+      "gap": 0.5255247284655573,
+      "updateMax": 1.723612026438559e-7,
+      "predictionMax": 5.466105937046439e-7,
+      "drift": 0,
+      "renderMs": 55,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1500,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293790
+      },
+      "found": 1500,
+      "gap": 0.5084934110698628,
+      "updateMax": 1.6026581617367697e-7,
+      "predictionMax": 5.535181055033034e-7,
+      "drift": 0,
+      "renderMs": 55,
+      "correct": true
+    },
+    {
+      "settings": {
+        "lag": 1625,
+        "drive": 2.8,
+        "echo": 1.65,
+        "mix": 1,
+        "seed": 293797
+      },
+      "found": 1625,
+      "gap": 0.5138487699003613,
+      "updateMax": 1.440074721692497e-7,
+      "predictionMax": 5.323195868267572e-7,
+      "drift": 0,
+      "renderMs": 41,
+      "correct": true
+    }
+  ],
+  "music": [],
+  "error": "Error: Audio audit failed. Update error 0.0066432522442152475, prediction error 5.434569740336848e-7, validation drift 0.025960683822631836.",
+  "completedAt": "2026-12-19T20:23:14.577Z"
+}

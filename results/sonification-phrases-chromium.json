@@ -1,0 +1,599 @@
+{
+  "passed": true,
+  "seconds": 4.24,
+  "notesPerPhrase": 8,
+  "checkpointSteps": [
+    0,
+    10000,
+    20000
+  ],
+  "identicalProbes": true,
+  "identicalTiming": true,
+  "fixedCheckpoints": true,
+  "immutableCheckpoint": true,
+  "repeatRenderMaxDifference": 1.862645149230957e-9,
+  "mutedPeak": 0,
+  "distinctSignals": {
+    "beforeHalfway": 0.023551176767796278,
+    "halfwayAfter": 0.00777769461274147
+  },
+  "phrases": [
+    {
+      "name": "Before",
+      "step": 0,
+      "seconds": 4.24,
+      "peak": 0.01602829061448574,
+      "rms": 0.0031471022045278726,
+      "mean": -4.710938157454508e-8,
+      "maximumVolumePeak": 0.04579511284828186,
+      "notes": [
+        {
+          "index": 0,
+          "x": [
+            -1.106680989265442,
+            -0.027987048029899597
+          ],
+          "prediction": 0.016171071214496867,
+          "confidence": 0.016171071214496867,
+          "class": 1,
+          "midi": 60,
+          "frequency": 261.6255653005986,
+          "timbre": "soft bell",
+          "attack": 0.04938549929384911,
+          "amplitude": 0.07048513213643491,
+          "overtone": 0.015323421424289937,
+          "pan": -0.38733834624290464,
+          "onset": 0.05,
+          "checkpointStep": 0
+        },
+        {
+          "index": 1,
+          "x": [
+            0.10639100521802902,
+            -0.9356403946876526
+          ],
+          "prediction": -0.44724213096151166,
+          "confidence": 0.44724213096151166,
+          "class": -1,
+          "midi": 52,
+          "frequency": 164.81377845643496,
+          "timbre": "low wood",
+          "attack": 0.03300479902346255,
+          "amplitude": 0.08341726392884535,
+          "overtone": 0.013577937047692093,
+          "pan": 0.037236851826310154,
+          "onset": 0.47,
+          "checkpointStep": 0
+        },
+        {
+          "index": 2,
+          "x": [
+            0.8636921048164368,
+            -0.6180170178413391
+          ],
+          "prediction": -0.3056339879951979,
+          "confidence": 0.3056339879951979,
+          "class": -1,
+          "midi": 55,
+          "frequency": 195.99771799087463,
+          "timbre": "low wood",
+          "attack": 0.03838590845618248,
+          "amplitude": 0.07916901963985594,
+          "overtone": 0.012445071903961585,
+          "pan": 0.30229223668575284,
+          "onset": 0.89,
+          "checkpointStep": 0
+        },
+        {
+          "index": 3,
+          "x": [
+            0.2281254529953003,
+            0.021050572395324707
+          ],
+          "prediction": 0.01295432528464987,
+          "confidence": 0.01295432528464987,
+          "class": 1,
+          "midi": 69,
+          "frequency": 440,
+          "timbre": "soft bell",
+          "attack": 0.0495077356391833,
+          "amplitude": 0.0703886297585395,
+          "overtone": 0.015259086505692996,
+          "pan": 0.0798439085483551,
+          "onset": 1.31,
+          "checkpointStep": 0
+        },
+        {
+          "index": 4,
+          "x": [
+            1.133302092552185,
+            0.16022181510925293
+          ],
+          "prediction": 0.0370425565454872,
+          "confidence": 0.0370425565454872,
+          "class": 1,
+          "midi": 67,
+          "frequency": 391.99543598174927,
+          "timbre": "soft bell",
+          "attack": 0.04859238285127149,
+          "amplitude": 0.07111127669636462,
+          "overtone": 0.015740851130909745,
+          "pan": 0.39665573239326474,
+          "onset": 1.73,
+          "checkpointStep": 0
+        },
+        {
+          "index": 5,
+          "x": [
+            -0.03270504251122475,
+            0.9316681027412415
+          ],
+          "prediction": 0.4431265407685613,
+          "confidence": 0.4431265407685613,
+          "class": 1,
+          "midi": 64,
+          "frequency": 329.6275569128699,
+          "timbre": "soft bell",
+          "attack": 0.03316119145079467,
+          "amplitude": 0.08329379622305684,
+          "overtone": 0.023862530815371225,
+          "pan": -0.01144676487892866,
+          "onset": 2.15,
+          "checkpointStep": 0
+        },
+        {
+          "index": 6,
+          "x": [
+            -0.7761022448539734,
+            0.6978868842124939
+          ],
+          "prediction": 0.34359704799213253,
+          "confidence": 0.34359704799213253,
+          "class": 1,
+          "midi": 62,
+          "frequency": 293.6647679174076,
+          "timbre": "soft bell",
+          "attack": 0.03694331217629897,
+          "amplitude": 0.08030791143976398,
+          "overtone": 0.02187194095984265,
+          "pan": -0.2716357856988907,
+          "onset": 2.57,
+          "checkpointStep": 0
+        },
+        {
+          "index": 7,
+          "x": [
+            -0.4530617594718933,
+            0.03903429955244064
+          ],
+          "prediction": 0.019399496379484255,
+          "confidence": 0.019399496379484255,
+          "class": 1,
+          "midi": 60,
+          "frequency": 261.6255653005986,
+          "timbre": "soft bell",
+          "attack": 0.0492628191375796,
+          "amplitude": 0.07058198489138454,
+          "overtone": 0.015387989927589685,
+          "pan": -0.15857161581516266,
+          "onset": 2.9899999999999998,
+          "checkpointStep": 0
+        }
+      ]
+    },
+    {
+      "name": "Halfway",
+      "step": 10000,
+      "seconds": 4.24,
+      "peak": 0.0222718957811594,
+      "rms": 0.0037205346899068996,
+      "mean": -6.479811854731516e-7,
+      "maximumVolumePeak": 0.063633993268013,
+      "notes": [
+        {
+          "index": 0,
+          "x": [
+            -1.106680989265442,
+            -0.027987048029899597
+          ],
+          "prediction": -1.065695652643353,
+          "confidence": 1,
+          "class": -1,
+          "midi": 48,
+          "frequency": 130.8127826502993,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.38733834624290464,
+          "onset": 0.05,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 1,
+          "x": [
+            0.10639100521802902,
+            -0.9356403946876526
+          ],
+          "prediction": 0.8903802410491931,
+          "confidence": 0.8903802410491931,
+          "class": 1,
+          "midi": 64,
+          "frequency": 329.6275569128699,
+          "timbre": "soft bell",
+          "attack": 0.01616555084013066,
+          "amplitude": 0.0967114072314758,
+          "overtone": 0.03280760482098386,
+          "pan": 0.037236851826310154,
+          "onset": 0.47,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 2,
+          "x": [
+            0.8636921048164368,
+            -0.6180170178413391
+          ],
+          "prediction": 1.380432641798442,
+          "confidence": 1,
+          "class": 1,
+          "midi": 67,
+          "frequency": 391.99543598174927,
+          "timbre": "soft bell",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.035,
+          "pan": 0.30229223668575284,
+          "onset": 0.89,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 3,
+          "x": [
+            0.2281254529953003,
+            0.021050572395324707
+          ],
+          "prediction": -0.5325909898547515,
+          "confidence": 0.5325909898547515,
+          "class": -1,
+          "midi": 57,
+          "frequency": 220,
+          "timbre": "low wood",
+          "attack": 0.02976154238551944,
+          "amplitude": 0.08597772969564255,
+          "overtone": 0.014260727918838013,
+          "pan": 0.0798439085483551,
+          "onset": 1.31,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 4,
+          "x": [
+            1.133302092552185,
+            0.16022181510925293
+          ],
+          "prediction": 1.020464082257799,
+          "confidence": 1,
+          "class": 1,
+          "midi": 67,
+          "frequency": 391.99543598174927,
+          "timbre": "soft bell",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.035,
+          "pan": 0.39665573239326474,
+          "onset": 1.73,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 5,
+          "x": [
+            -0.03270504251122475,
+            0.9316681027412415
+          ],
+          "prediction": -1.001916794949511,
+          "confidence": 1,
+          "class": -1,
+          "midi": 52,
+          "frequency": 164.81377845643496,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.01144676487892866,
+          "onset": 2.15,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 6,
+          "x": [
+            -0.7761022448539734,
+            0.6978868842124939
+          ],
+          "prediction": -1.358496082350084,
+          "confidence": 1,
+          "class": -1,
+          "midi": 50,
+          "frequency": 146.8323839587038,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.2716357856988907,
+          "onset": 2.57,
+          "checkpointStep": 10000
+        },
+        {
+          "index": 7,
+          "x": [
+            -0.4530617594718933,
+            0.03903429955244064
+          ],
+          "prediction": 0.16208439086529203,
+          "confidence": 0.16208439086529203,
+          "class": 1,
+          "midi": 60,
+          "frequency": 261.6255653005986,
+          "timbre": "soft bell",
+          "attack": 0.0438407931471189,
+          "amplitude": 0.07486253172595876,
+          "overtone": 0.01824168781730584,
+          "pan": -0.15857161581516266,
+          "onset": 2.9899999999999998,
+          "checkpointStep": 10000
+        }
+      ]
+    },
+    {
+      "name": "After",
+      "step": 20000,
+      "seconds": 4.24,
+      "peak": 0.022277213633060455,
+      "rms": 0.003809187802227665,
+      "mean": -6.974522801150435e-7,
+      "maximumVolumePeak": 0.06364918500185013,
+      "notes": [
+        {
+          "index": 0,
+          "x": [
+            -1.106680989265442,
+            -0.027987048029899597
+          ],
+          "prediction": -1.416082637383921,
+          "confidence": 1,
+          "class": -1,
+          "midi": 48,
+          "frequency": 130.8127826502993,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.38733834624290464,
+          "onset": 0.05,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 1,
+          "x": [
+            0.10639100521802902,
+            -0.9356403946876526
+          ],
+          "prediction": 1.1770283443856033,
+          "confidence": 1,
+          "class": 1,
+          "midi": 64,
+          "frequency": 329.6275569128699,
+          "timbre": "soft bell",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.035,
+          "pan": 0.037236851826310154,
+          "onset": 0.47,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 2,
+          "x": [
+            0.8636921048164368,
+            -0.6180170178413391
+          ],
+          "prediction": 1.3460823789651686,
+          "confidence": 1,
+          "class": 1,
+          "midi": 67,
+          "frequency": 391.99543598174927,
+          "timbre": "soft bell",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.035,
+          "pan": 0.30229223668575284,
+          "onset": 0.89,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 3,
+          "x": [
+            0.2281254529953003,
+            0.021050572395324707
+          ],
+          "prediction": -0.8966675374653531,
+          "confidence": 0.8966675374653531,
+          "class": -1,
+          "midi": 57,
+          "frequency": 220,
+          "timbre": "low wood",
+          "attack": 0.01592663357631658,
+          "amplitude": 0.09690002612396059,
+          "overtone": 0.017173340299722825,
+          "pan": 0.0798439085483551,
+          "onset": 1.31,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 4,
+          "x": [
+            1.133302092552185,
+            0.16022181510925293
+          ],
+          "prediction": 1.4602300493163272,
+          "confidence": 1,
+          "class": 1,
+          "midi": 67,
+          "frequency": 391.99543598174927,
+          "timbre": "soft bell",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.035,
+          "pan": 0.39665573239326474,
+          "onset": 1.73,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 5,
+          "x": [
+            -0.03270504251122475,
+            0.9316681027412415
+          ],
+          "prediction": -1.1712964361937397,
+          "confidence": 1,
+          "class": -1,
+          "midi": 52,
+          "frequency": 164.81377845643496,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.01144676487892866,
+          "onset": 2.15,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 6,
+          "x": [
+            -0.7761022448539734,
+            0.6978868842124939
+          ],
+          "prediction": -1.271546484118301,
+          "confidence": 1,
+          "class": -1,
+          "midi": 50,
+          "frequency": 146.8323839587038,
+          "timbre": "low wood",
+          "attack": 0.012,
+          "amplitude": 0.1,
+          "overtone": 0.018000000000000002,
+          "pan": -0.2716357856988907,
+          "onset": 2.57,
+          "checkpointStep": 20000
+        },
+        {
+          "index": 7,
+          "x": [
+            -0.4530617594718933,
+            0.03903429955244064
+          ],
+          "prediction": 0.5083169157834905,
+          "confidence": 0.5083169157834905,
+          "class": 1,
+          "midi": 60,
+          "frequency": 261.6255653005986,
+          "timbre": "soft bell",
+          "attack": 0.03068395720022736,
+          "amplitude": 0.08524950747350472,
+          "overtone": 0.02516633831566981,
+          "pan": -0.15857161581516266,
+          "onset": 2.9899999999999998,
+          "checkpointStep": 20000
+        }
+      ]
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+  "livePlayback": {
+    "contextsCreated": 1,
+    "notes": [
+      {
+        "index": 0,
+        "step": 0,
+        "millisecondsSinceClick": 198.89999997615814
+      },
+      {
+        "index": 1,
+        "step": 0,
+        "millisecondsSinceClick": 618.7999999523163
+      },
+      {
+        "index": 2,
+        "step": 0,
+        "millisecondsSinceClick": 1038.7999999523163
+      },
+      {
+        "index": 3,
+        "step": 0,
+        "millisecondsSinceClick": 1459.6000000238419
+      },
+      {
+        "index": 4,
+        "step": 0,
+        "millisecondsSinceClick": 1879.7999999523163
+      },
+      {
+        "index": 5,
+        "step": 0,
+        "millisecondsSinceClick": 2299.100000023842
+      },
+      {
+        "index": 6,
+        "step": 0,
+        "millisecondsSinceClick": 2719
+      },
+      {
+        "index": 7,
+        "step": 0,
+        "millisecondsSinceClick": 3139
+      }
+    ],
+    "completed": true,
+    "durationMs": 4644.299999952316
+  },
+  "sonificationSourceSha256": "b678f1b5be1a2ca37406e79db7ba8b1dde322964e0397c6d928267244b13c8eb",
+  "preview": {
+    "description": "Three matched eight-note phrases at fixed recorded checkpoints, separated by silence.",
+    "file": "sonification-preview.wav",
+    "sampleRate": 44100,
+    "channels": 2,
+    "seconds": 15,
+    "sha256": "64d2d403c0cbab998f19ea0b5086aa7ede6b38461ab050087a554ad43ed0f33b",
+    "sonificationSourceSha256": "b678f1b5be1a2ca37406e79db7ba8b1dde322964e0397c6d928267244b13c8eb",
+    "recording": "../results/stream-chromium.json",
+    "recordingSha256": "3bd02e625f0b2c6121949ab6923f5e5de1aa9a60c936cb4dbbe938dbbfb0ad60",
+    "phraseSeconds": 4.24,
+    "notesPerPhrase": 8,
+    "beatSeconds": 0.42,
+    "phrases": [
+      {
+        "label": "Before",
+        "checkpointStep": 0,
+        "startSeconds": 0,
+        "firstNoteSeconds": 0.05,
+        "endSeconds": 4.24
+      },
+      {
+        "label": "Halfway",
+        "checkpointStep": 10000,
+        "startSeconds": 5,
+        "firstNoteSeconds": 5.05,
+        "endSeconds": 9.24
+      },
+      {
+        "label": "After",
+        "checkpointStep": 20000,
+        "startSeconds": 10,
+        "firstNoteSeconds": 10.05,
+        "endSeconds": 14.24
+      }
+    ],
+    "volume": 0.35,
+    "renderedBy": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+  }
+}

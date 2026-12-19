@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Native audio scaling benchmarks</title>
+<h1>Native audio scaling benchmarks</h1><pre id="status">Running…</pre>
+<script src="../browser-report.js"></script><script src="../engine.js"></script><script src="scale.js"></script><script>
+(async () => {
+  const cases = [];
+  const configs = [
+    {name:'5 weights',d:2,h:1,batch:4},
+    {name:'29 weights, one bank',d:2,h:7,batch:4},
+    {name:'33 weights, two banks',d:2,h:8,batch:4},
+    {name:'97 weights',d:2,h:24,batch:4},
+    {name:'257 weights',d:2,h:64,batch:4},
+    {name:'1025 weights',d:2,h:256,batch:4},
+    {name:'577 weights, 16 inputs',d:16,h:32,batch:8},
+    {name:'1153 weights, larger batch',d:16,h:64,batch:16},
+    {name:'29 weights, 64 examples',d:2,h:7,batch:64},
+  ];
+  try {
+    for (const config of configs) {
+      document.getElementById('status').textContent = JSON.stringify(cases,null,2)+'\nRunning '+config.name;
+      const result = await AudioScale.run(config); cases.push(result);
+      await BrowserReports.progress(result);
+    }
+    const report = {ok:cases.every(c=>c.passed),cases};
+    document.getElementById('status').textContent=JSON.stringify(report,null,2);
+    await BrowserReports.finish(report);
+  } catch(error) {
+    const report={ok:false,error:error.stack,cases};
+    document.getElementById('status').textContent=JSON.stringify(report,null,2);
+    await BrowserReports.finish(report);
+  }
+})();
+</script>

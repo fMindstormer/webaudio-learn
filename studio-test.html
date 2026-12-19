@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Live echo checks · Audio / Learn</title>
+<h1>Live echo checks</h1>
+<p>Training 128 nonlinear candidates per case. Audio output stays offline.</p>
+<pre id="status"></pre>
+<script src="build-info.js"></script>
+<script src="browser-report.js"></script>
+<script src="engine.js"></script>
+<script src="echo-data.js"></script>
+<script src="studio-engine.js"></script>
+<script src="studio-audio.js"></script>
+<script>
+(async()=>{
+  const status=document.getElementById('status');
+  const report={ok:false,provenance:AudioLearnBuild,userAgent:navigator.userAgent,cases:[],music:[]};
+  try {
+    const D=EchoData, S=Studio, A=StudioAudio;
+    for(let i=0;i<160;i++) {
+      const settings={...S.defaults,seed:293713+7*i,lag:i<128?D.lagAt(i):i<144?6000:D.lagAt((i-144)*8)+17};
+      if(i>=128 && i<144) settings.echo=0;
+      const r=await S.learn(settings);
+      const {found,gap,updateMax,predictionMax,drift,renderMs}=r;
+      report.cases.push({settings,found,gap,updateMax,predictionMax,drift,renderMs,correct:found===(i<128?settings.lag:null)});
+      status.textContent='Audited '+(i+1)+' / 160 delay trials';
+    }
+    for(const patch of [{},{mix:.68},{echo:0},{lag:6017},{drive:3.6,echo:1.2,lag:16000},{drive:1.5,echo:2.4,lag:125}]) {
+      const settings={...S.defaults,...patch};
+      const run=await S.learn(settings);
+      const samples=[];
+      for(const dry of [D.phrase(),A.keys()]) {
+        const {errors,maxError}=await A.render(settings,run,dry);
+        samples.push({errors,maxError});
+      }
+      report.music.push({settings,run,samples});
+    }
+    report.ok=report.cases.every(c=>c.correct) && report.music[0].samples.every(s=>s.errors.at(-1)<.01);
+  } catch(error) { report.error=String(error); }
+  report.completedAt=new Date().toISOString();
+  status.textContent=JSON.stringify(report,null,2);
+  document.title=(report.ok?'PASS':'FAIL')+' · Live echo';
+  await BrowserReports.finish(report);
+})();
+</script>
+</html>

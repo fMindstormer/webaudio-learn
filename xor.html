@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>A mixer that learns · Native Web Audio training</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="./" class="wordmark"><span class="mark" aria-hidden="true">≋</span> AUDIO / LEARN</a>
+      <span class="environment"><span class="dot"></span> NATIVE WEB AUDIO EXPERIMENT</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">A SMALL NETWORK. AN UNUSUAL COMPUTER.</p>
+        <h1 id="title">A mixer<br>that <em>learns.</em></h1>
+        <p class="lede">Five weights. Four examples. The browser’s audio engine performs every gradient update using gain nodes, sums and delayed feedback.</p>
+      </div>
+      <aside class="model-card">
+        <p class="eyebrow">THE ENTIRE MODEL</p>
+        <p class="formula">ŷ = v(w₁x₁ + w₂x₂ + b)² + c</p>
+        <div class="model-rule"></div>
+        <p>A square activation makes a nonlinear network possible with multiplication and addition alone.</p>
+        <p class="quiet-note"><span aria-hidden="true">◌</span> Silent rendering. No sound is played.</p>
+      </aside>
+    </section>
+
+    <section class="experiment" aria-labelledby="experiment-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / SET THE EXPERIMENT</p><h2 id="experiment-title">Give it something to learn.</h2></div><span class="small-note">Inputs stay fixed. You choose the targets.</span></div>
+      <div class="setup-grid">
+        <div class="examples">
+          <div class="examples-heading"><span>Training examples</span><div class="presets" aria-label="Set target labels"><button type="button" data-preset="XOR" class="selected" aria-pressed="true">XOR</button><button type="button" data-preset="AND" aria-pressed="false">AND</button><button type="button" data-preset="OR" aria-pressed="false">OR</button></div></div>
+          <div class="example-table" role="group" aria-label="Four training examples">
+            <div class="example-row table-head"><span>INPUT x₁, x₂</span><span>TARGET</span><span>PREDICTION</span></div>
+            <div class="example-row"><span class="input-pair">0 <span>·</span> 0</span><input id="label-0" class="target" type="number" value="0" min="-2" max="2" step="0.1" aria-label="Target for inputs zero, zero"><output id="prediction-0">—</output></div>
+            <div class="example-row"><span class="input-pair">0 <span>·</span> 1</span><input id="label-1" class="target" type="number" value="1" min="-2" max="2" step="0.1" aria-label="Target for inputs zero, one"><output id="prediction-1">—</output></div>
+            <div class="example-row"><span class="input-pair">1 <span>·</span> 0</span><input id="label-2" class="target" type="number" value="1" min="-2" max="2" step="0.1" aria-label="Target for inputs one, zero"><output id="prediction-2">—</output></div>
+            <div class="example-row"><span class="input-pair">1 <span>·</span> 1</span><input id="label-3" class="target" type="number" value="0" min="-2" max="2" step="0.1" aria-label="Target for inputs one, one"><output id="prediction-3">—</output></div>
+          </div>
+          <p id="prediction-note" class="field-note">Predictions appear after the audio graph finishes rendering.</p>
+        </div>
+        <form id="training-form" class="controls">
+          <div class="control-pair"><label>Initialization seed<input id="seed" type="number" value="1" step="1" min="0" max="4294967295" required></label><label>Training steps<select id="steps"><option value="1000">1,000</option><option value="5000" selected>5,000</option><option value="10000">10,000</option></select></label></div>
+          <label>Learning rate<input id="learning-rate" type="number" value="0.03" min="0" max="0.1" step="any" required></label>
+          <p class="field-note">A different seed changes the starting weights. Some starts or targets may not converge.</p>
+          <button id="train" class="train-button" type="submit"><span>Train in the audio engine</span><span aria-hidden="true">↗</span></button>
+          <p id="status" class="status" role="status" aria-live="polite">Ready. Build a graph and let it learn.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / WATCH THE RESULT</p><h2 id="results-title">Learning, measured.</h2></div><span id="run-description" class="small-note">No experiment run yet</span></div>
+      <div class="metrics">
+        <div class="metric"><span>INITIAL LOSS</span><strong id="initial-loss">—</strong><small>Mean squared error</small></div>
+        <div class="metric highlight"><span>FINAL LOSS</span><strong id="final-loss">—</strong><small id="loss-change">Awaiting the first render</small></div>
+        <div class="metric"><span>RENDER TIME</span><strong id="render-time">—</strong><small>Offline audio processing</small></div>
+        <div class="metric"><span>NATIVE NODES</span><strong id="node-count">—</strong><small>A fixed graph, reused each step</small></div>
+      </div>
+      <div class="plots">
+        <div class="plot-panel"><div class="plot-title"><h3>Loss over training</h3><span>LOG SCALE · MSE</span></div><div class="canvas-wrap"><canvas id="loss-plot" aria-label="Logarithmic plot of mean squared error over training steps" role="img"></canvas><p class="plot-empty">The first run will draw the learning curve.</p></div></div>
+        <div class="plot-panel"><div class="plot-title"><h3>Five changing weights</h3><div class="legend"><span style="--series:#177b71">w₁</span><span style="--series:#db9450">w₂</span><span style="--series:#6779b3">b</span><span style="--series:#b65d6c">v</span><span style="--series:#818b53">c</span></div></div><div class="canvas-wrap"><canvas id="weights-plot" aria-label="Plot of five model weights over training steps" role="img"></canvas><p class="plot-empty">Weights will be read from the rendered audio.</p></div></div>
+      </div>
+      <div class="verification"><div class="verification-label"><span id="verification-mark" aria-hidden="true">○</span><strong id="verification-title">Reference check pending</strong></div><p id="verification-detail">After rendering, compare the audio graph against the same update equations in ordinary arithmetic.</p></div>
+    </section>
+
+    <section class="mechanism" aria-labelledby="mechanism-title">
+      <div><p class="eyebrow">03 / WHAT IS ACTUALLY HAPPENING?</p><h2 id="mechanism-title">The feedback loop is the trainer.</h2><p>Gain nodes multiply signals. Connections add them. One shared delay holds all five weights for the next update. The same graph computes predictions, gradients and new weights.</p></div>
+      <div class="flow" aria-label="Weights flow into prediction, gradient and update, then a delay feeds new weights back"><div class="flow-stages"><span>Weights</span><i>→</i><span>Prediction</span><i>→</i><span>Gradient</span><i>→</i><span>Update</span></div><div class="feedback"><span>←</span><span>DELAY / NEXT TRAINING STEP</span><span>↲</span></div></div>
+    </section>
+    <footer><p>JavaScript builds the graph, supplies examples and reads the rendered signals. It also runs a separate reference check. The audio graph performs the training arithmetic.</p><a href="README.md">Read the experiment notes <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>
