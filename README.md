@@ -4,19 +4,21 @@
 
 JavaScript prepares the examples and checks the result. The native Web Audio graph does the learning. No training callback, AudioWorklet, WebAssembly or GPU code is involved.
 
-[Hear it learn · WAV](assets/hear-it-learn.wav) · [Hear the error disappear · WAV](assets/hear-the-error.wav) · [Run the demo](#run-the-demo) · [Read the experiment](docs/STUDIO.md)
+**[Try the live demo](https://fmindstormer.github.io/webaudio-learn/)** · [Hear it learn · WAV](assets/hear-it-learn.wav) · [Hear the error disappear · WAV](assets/hear-the-error.wav) · [Run the demo](#run-the-demo) · [Read the experiment](docs/STUDIO.md)
 
 ![The listening studio at 128 updates. The difference between the target and the copy is shrinking.](assets/studio.png)
 
 ## Run the demo
 
-From the repository root, run `python3 serve.py` and open [the listening studio](http://127.0.0.1:8765/) in Chromium or Firefox. There’s nothing to install beyond Python 3. Training starts when the page opens. Sound waits for you.
+Open [the listening studio](https://fmindstormer.github.io/webaudio-learn/) in Chromium or Firefox. Training starts when the page opens. Sound waits for you.
 
 1. Press **Hear it learn**. You’ll hear a distorted echo, an early copy and the trained copy. The neurons trained on paired noise recordings. This is their first encounter with the melody.
 2. Press **Hear the error disappear**. Listen to the target minus the copy after 8, 128, 512 and 4,096 updates. The gain stays fixed. By the end the signals nearly cancel.
 3. Choose **Try the harder mix**. A little of the clean signal now bypasses the distortion. You can hear what the neuron still misses.
 
 Switch on **Loop** and move the slider to compare the same notes without restarting. You can also listen on the first three seconds of your own audio. The file stays in your tab and is only used for playback.
+
+To run locally, start `python3 serve.py` from the repository root and open [the local studio](http://127.0.0.1:8765/). No build or package installation is required.
 
 ## What can one neuron learn?
 
@@ -41,7 +43,7 @@ The first row compares 8 and 4,096 updates. The others show the final copy. Erro
 
 ## Deep echo
 
-[Open the echo demo when served locally](http://127.0.0.1:8765/echo.html) · [Hear the four clips](assets/echo-comparison.wav) · [Method and measurements](docs/ECHO.md)
+[Open Deep echo](https://fmindstormer.github.io/webaudio-learn/echo.html) · [Hear the four clips](assets/echo-comparison.wav) · [Method and measurements](docs/ECHO.md)
 
 A single native audio graph trains 128 linear predictors in parallel to find a hidden delay. A separate 337-parameter network learns to reproduce the distorted echo. The demo renders the actual outputs from saved weights on a melody excluded from training. Compare the dry phrase (0 s), the target (4 s), the learned effect (8 s) and a separately trained model without access to the past (12 s).
 
@@ -53,13 +55,13 @@ A fixed graph of native audio nodes learns a nonlinear classifier with 337 param
 
 ![The captured learning run and its held-out decision boundary](assets/demo-overview.jpg)
 
-Open [the classifier](http://127.0.0.1:8765/stream.html). The verified Chromium recording loads automatically, with sound and animation off. Choose **Watch it learn — 15 seconds** to replay it; the accuracy cards follow the selected checkpoint, from 14.0% to 100% held-out accuracy. Drag the timeline, compare held-out points, or listen to **Before / Halfway / After**.
+Open [the classifier](https://fmindstormer.github.io/webaudio-learn/stream.html). The verified Chromium recording loads automatically, with sound and animation off. Choose **Watch it learn — 15 seconds** to replay it; the accuracy cards follow the selected checkpoint, from 14.0% to 100% held-out accuracy. Drag the timeline, compare held-out points, or listen to **Before / Halfway / After**.
 
 Expand **Run it yourself** for a short native check (first update, zero learning rate, and 300 streamed updates), or **Train in the audio engine** for a new classifier. Full training took several minutes on the test machine. The short check validates update calculations in the viewing browser; it does not establish full convergence or validate the original recording.
 
 The default experiment uses 256 training examples and 1,024 separate held-out examples. Changing the seed changes the initialization, data and training order. The recording is clearly labeled and does not validate the browser viewing it.
 
-[Listen to a 15-second musical preview](assets/sonification-preview.wav) · [Minimal five-parameter XOR construction](xor.html) · [Full experiment notes](docs/EXPERIMENTS.md)
+[Listen to a 15-second musical preview](assets/sonification-preview.wav) · [Minimal five-parameter XOR construction](https://fmindstormer.github.io/webaudio-learn/xor.html) · [Full experiment notes](docs/EXPERIMENTS.md)
 
 ### How the classifier trains
 

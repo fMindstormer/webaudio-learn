@@ -4,7 +4,9 @@ What happens if each sample in a block of audio represents a different neuron? I
 
 ## Listen
 
-Run `python3 serve.py` from the extracted folder and open `http://127.0.0.1:8765/` in Chromium or Firefox. No build or package installation is required.
+**[Try the live demo](https://fmindstormer.github.io/webaudio-learn/)** · [Hear the error disappear](https://fmindstormer.github.io/webaudio-learn/assets/hear-the-error.wav)
+
+To run locally, start `python3 serve.py` from the extracted folder and open `http://127.0.0.1:8765/` in Chromium or Firefox. No build or package installation is required.
 
 - **Hear it learn** plays the target, an early copy and the trained copy on a melody held out of training.
 - **Hear the error disappear** plays the difference at four checkpoints. The volume stays fixed as the two signals nearly cancel.
